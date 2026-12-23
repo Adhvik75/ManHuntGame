@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17231d">
+<title>ManHunt — Infection Edition</title>
+<style>
+:root{color-scheme:light;--bg:#f2f3eb;--panel:#fffef8;--ink:#19251e;--muted:#58655b;--line:#d2d8cb;--accent:#c6f35c;--deep:#17231d;--soft:#e5ebd9;--danger:#a32d29;--shadow:0 3px 0 #19251e12}
+[data-theme=dark]{color-scheme:dark;--bg:#111a15;--panel:#1b2921;--ink:#edf3e6;--muted:#aab9aa;--line:#384a3d;--soft:#25372b;--danger:#ff9b91;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7aab23;outline-offset:3px}header{background:var(--deep);color:#f5f8ec;border-bottom:1px solid #39493d} .mast{max-width:1080px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;display:grid;place-items:center;background:var(--accent);color:var(--deep);border-radius:12px;font-size:26px;font-weight:900}.brand strong{font-size:23px;letter-spacing:-1px;line-height:1.1;display:block}.eyebrow,.kicker{font-size:11px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}.brand small{color:#b7c4b5;letter-spacing:1.5px;font-size:10px;font-weight:700}.theme{border:1px solid #627064;background:transparent;color:#f5f8ec;border-radius:24px;padding:8px 14px;font-size:13px;font-weight:700}.navwrap{border-top:1px solid #35443a}.nav{max-width:1080px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);padding:0 24px;gap:8px}.nav button{border:0;background:transparent;color:#bbc8bc;font-size:12px;font-weight:800;letter-spacing:1.3px;padding:14px 4px;border-bottom:3px solid transparent}.nav button[aria-selected=true]{color:var(--accent);border-color:var(--accent)}main{max-width:1080px;margin:auto;padding:28px 24px 48px}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 20px}.kicker{color:var(--muted);margin:0 0 3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-2px;line-height:1.1}h2{font-size:21px;letter-spacing:-.6px}h3{font-size:16px}.muted{color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}.stack{display:grid;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:var(--shadow);min-width:0}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.timer{background:var(--deep);color:#f5f8ec;border:1px solid #394c3e;border-radius:20px;padding:24px;overflow:hidden;position:relative}.timer .eyebrow{color:#b6c8b7}.status{display:inline-flex;align-items:center;gap:7px;background:#2d4032;color:#d0efac;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700}.status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}.clock{font:700 clamp(54px,9vw,100px)/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.085em;margin:18px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}.track{height:7px;background:#405244;border-radius:10px;overflow:hidden;margin:16px 0 20px}.fill{height:100%;background:var(--accent);width:0%;border-radius:10px;transition:width .25s linear}.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{border:1px solid var(--line);border-radius:11px;background:var(--soft);padding:10px 15px;font-size:14px;font-weight:750;min-height:42px}.primary{background:var(--accent);border-color:#a5d642;color:#17231d}.timer .secondary{background:#28392d;border-color:#516255;color:#f5f8ec}.danger{color:var(--danger)}.field{display:grid;gap:5px;margin-bottom:13px;min-width:0}label,.label{font-size:13px;font-weight:750}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 11px;min-width:0}textarea{resize:vertical;min-height:88px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chiplist{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--soft);border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:14px;font-weight:650}.chip[aria-pressed=true]{background:var(--accent);border-color:#95bb39;color:#17231d}.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.item>div{min-width:0;overflow-wrap:anywhere}.badge{font-size:12px;font-weight:800;background:var(--soft);padding:4px 9px;border-radius:20px;white-space:nowrap}.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}.rule{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.num{display:grid;place-items:center;border-radius:8px;background:var(--soft);font-weight:800;font-size:13px;height:28px}.notice{min-height:24px;margin-top:12px;color:var(--muted);font-size:14px}.section[hidden]{display:none!important}.subhead{margin:18px 0 8px}.footer{color:var(--muted);font-size:12px;margin-top:24px}.resultbox{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.hidden{display:none!important}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.mast{padding:14px 16px}.nav{padding:0 12px}main{padding:20px 14px 36px}.card,.timer{padding:18px}.clock{font-size:clamp(55px,15vw,90px)}}
+@media(max-width:360px){.brand small{display:none}.mark{width:32px;height:32px}.brand strong{font-size:19px}.nav button{font-size:10px;letter-spacing:.7px}.pair{grid-template-columns:1fr}.clock{font-size:48px}.theme{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="mast"><div class="brand"><div class="mark" aria-hidden="true">M</div><div><strong>ManHunt</strong><small>INFECTION EDITION</small></div></div><button class="theme" id="theme" type="button">Dark mode</button></div>
+ <div class="navwrap"><nav class="nav" aria-label="Main sections" role="tablist">
+ <button role="tab" id="tab-round" aria-controls="round" aria-selected="true" data-tab="round">ROUND</button>
+ <button role="tab" id="tab-players" aria-controls="players" aria-selected="false" data-tab="players">PLAYERS</button>
+ <button role="tab" id="tab-records" aria-controls="records" aria-selected="false" data-tab="records">RECORDS</button>
+ <button role="tab" id="tab-rules" aria-controls="rules" aria-selected="false" data-tab="rules">RULES</button>
+ </nav></div>
+</header>
+<main>
+<section class="section" id="round" role="tabpanel" aria-labelledby="tab-round">
+ <div class="heading"><div><p class="kicker">Game control</p><h1>Round board</h1></div></div>
+ <div class="grid">
+  <div class="stack">
+   <div class="timer"><div class="row spread"><span class="eyebrow">Round timer</span><span class="status" id="status">Ready</span></div>
+    <div class="clock" id="clock" aria-label="Time remaining">20:00</div><p class="muted" id="phaseText" style="color:#b7c8b7">Game time</p>
+    <div class="track" role="progressbar" aria-label="Time remaining" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+    <div class="actions"><button class="btn primary" id="start">Start</button><button class="btn secondary" id="reset">Reset</button><button class="btn secondary" id="end">End round</button></div>
+   </div>
+   <div class="card"><div class="cardhead"><h2>Timer settings</h2></div>
+    <div class="pair"><div class="field"><label for="minutes">Hunt minutes</label><input id="minutes" type="number" min="35" max="45" step="1"></div><div class="field"><label for="head">Head start (sec)</label><input id="head" type="number" min="0" max="600" step="1"></div></div>
+    <p class="muted">The timer runs Head Start, Hunt, then a 20-minute Extraction phase.</p>
+   </div>
+   <div class="card"><div class="cardhead"><h2>Round result</h2></div><p class="muted">Runner wins count for checked-in runners. Alpha wins count for Alpha and infected players.</p>
+    <div class="resultbox"><div class="field"><label for="winner">Winning side</label><select id="winner"><option value="">Choose a side</option><option value="runners">Runners</option><option value="hunters">Alpha + Infected</option><option value="draw">Draw</option></select></div><button class="btn primary" id="log">Save result</button></div>
+   </div>
+  </div>
+  <div class="stack">
+   <div class="card"><div class="cardhead"><h2>Round details</h2><span class="badge" id="roundNumber">Round 1</span></div>
+    <div class="pair"><div class="field"><label for="date">Date</label><input id="date" type="date"></div><div class="field"><label for="time">Time</label><input id="time" type="time"></div></div>
+    <div class="field"><label for="location">Meeting area (optional)</label><input id="location" maxlength="100" placeholder="e.g. Park entrance"></div>
+    <div class="field"><label for="zone">Extraction zone (organizer only)</label><input id="zone" maxlength="100" placeholder="Agreed safe checkpoint"></div><p id="zoneReveal" class="muted" hidden></p><div class="field"><label for="notes">Notes</label><textarea id="notes" maxlength="2000" placeholder="Boundaries, meeting point, special rules…"></textarea></div>
+   </div>
+   <div class="card"><div class="cardhead"><h2>Choose players</h2><button class="btn" data-go="players">Edit roster</button></div>
+    <p class="label">Runners</p><div class="chiplist subhead" id="runnersList" style="margin-top:7px"></div>
+    <p class="label subhead">Alpha Manhunter (choose one)</p><div class="chiplist" id="huntersList" style="margin-top:7px"></div><div class="resultbox"><h3>Infection &amp; extraction</h3><p class="muted">Mark runners as infected or extracted manually.</p><div id="runnerStatus" class="list subhead"></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section" id="players" role="tabpanel" aria-labelledby="tab-players" hidden>
+ <div class="heading"><div><p class="kicker">Team roster</p><h1>Players</h1></div></div>
+ <div class="grid"><div class="card"><h2>Add a player</h2><form id="addForm" class="subhead"><div class="field"><label for="playerName">Player name or nickname</label><input id="playerName" maxlength="40" required autocomplete="off" placeholder="Enter a name"></div><button class="btn primary">Add player</button></form></div>
+ <div class="card"><div class="cardhead"><h2>Roster</h2><span class="badge" id="playerCount">0 players</span></div><div class="list" id="roster"></div></div></div>
+</section>
+<section class="section" id="records" role="tabpanel" aria-labelledby="tab-records" hidden>
+ <div class="heading"><div><p class="kicker">Scoreboard</p><h1>Records</h1></div><button class="btn" id="export">Export data</button></div>
+ <div class="grid"><div class="card"><div class="cardhead"><h2>Wins leaderboard</h2></div><div class="list" id="leaderboard"></div></div>
+ <div class="card"><div class="cardhead"><h2>Round history</h2></div><div class="list" id="history"></div></div></div>
+</section>
+<section class="section" id="rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+ <div class="heading"><div><p class="kicker">Club handbook</p><h1>Game rules</h1></div></div>
+ <div class="grid"><div class="card"><div class="cardhead"><h2>Current rules</h2><button class="btn" id="editRules">Edit</button></div><div id="ruleList"></div>
+ <form id="rulesForm" class="hidden"><div class="field"><label for="ruleText">One rule per line</label><textarea id="ruleText" rows="10"></textarea></div><div class="actions"><button class="btn primary">Save rules</button><button type="button" class="btn" id="cancelRules">Cancel</button><button type="button" class="btn" id="defaultRules">Load defaults</button></div></form></div>
+ <div class="card"><h2>Fun variations</h2><p class="muted" style="margin:8px 0 14px">Add a twist everyone agrees on before the round.</p><div class="list" id="twists"></div></div></div>
+</section>
+<p id="notice" class="notice" role="status" aria-live="polite"></p>
+<p class="footer">ManHunt · Data stays in this browser on this device. Play in an agreed safe area and respect other people.</p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const defaults=["Objective: One Alpha starts against all runners. Everyone agrees on a safe, public play area and finish time.","Phase 1 · Head Start: Runners get 7 minutes on foot. Alpha waits at base.","Phase 2 · Hunt: Play for 35–45 minutes. A gentle, agreed touch or verbal tag infects a runner.","Phase 3 · Extraction: With 20 minutes left, announce the safe extraction zone to everyone. Runners must check in before 0:00.","CCC is an optional group audio call for runners. You may leave or mute anytime. Alpha and infected players do not join.","When infected, leave CCC immediately and join the optional Hunter call. Mark the change on the round board.","Use manual check-ins or agreed clues. No tracking of people or strangers is needed.","Play on foot. Keep vehicles and drones out of the game. Never grab people or equipment.","No chasing into roads, private property or construction areas. Anyone may pause or leave. Agree on a safe check-in plan.","Runners win if at least one uninfected runner checks in at the zone before time expires. Alpha and infected win if everyone is infected."];
+const variations=["Checkpoint challenge: check in at an agreed public landmark before extraction.","Clue round: share a harmless riddle at the start of extraction.","Team signal: agree on a simple spoken call sign for CCC."];
+const key="manhunt-infection-v1";
+function localParts(){const d=new Date(),pad=n=>String(n).padStart(2,"0");return {date:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,time:`${pad(d.getHours())}:${pad(d.getMinutes())}`}}
+function freshTimer(){return {phase:"ready",running:false,deadline:0,left:0}}
+function fresh(){return {theme:"light",players:[],history:[],rules:[...defaults],draft:{...localParts(),location:"",notes:"",minutes:40,head:420,zone:"",runners:[],hunters:[],infected:[],extracted:[]},timer:freshTimer()}}
+let state=fresh(),storageOK=true;
+try{
+ const raw=localStorage.getItem(key);
+ if(raw){
+  const saved=JSON.parse(raw);
+  if(saved&&Array.isArray(saved.players)&&Array.isArray(saved.history)&&saved.draft)
+   state={...state,...saved,draft:{...state.draft,...saved.draft},timer:{...freshTimer(),...saved.timer}};
+ }else{
+  const old=JSON.parse(localStorage.getItem("night-run-v1")||"null");
+  if(old&&Array.isArray(old.players)&&Array.isArray(old.history)){
+   state.players=old.players;state.history=old.history;state.theme=old.theme==="dark"?"dark":"light";
+   for(const f of ["date","time","location","notes"])if(typeof old.draft?.[f]==="string")state.draft[f]=old.draft[f];
+   localStorage.setItem(key,JSON.stringify(state));
+  }
+ }
+}catch(e){storageOK=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true}catch(e){storageOK=false;notice("Browser storage is unavailable. Export data before closing.")}}
+function notice(s){$("notice").textContent=s}
+function node(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
+function button(txt,fn,cls="btn"){const el=node("button",txt,cls);el.type="button";el.addEventListener("click",fn);return el}
+function empty(el,txt){el.append(node("p",txt,"empty"))}
+function id(){return globalThis.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function nameOf(id){return state.players.find(p=>p.id===id)?.name||"Former player"}
+function theme(){document.documentElement.dataset.theme=state.theme;$("theme").textContent=state.theme==="dark"?"Light mode":"Dark mode"}
+$("theme").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";theme();save()};
+function tab(name){document.querySelectorAll(".section").forEach(s=>s.hidden=s.id!==name);document.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===name;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});notice("");if(name==="records")renderRecords()}
+document.querySelectorAll("[data-tab]").forEach(b=>{b.onclick=()=>tab(b.dataset.tab);b.onkeydown=e=>{if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const a=[...document.querySelectorAll("[data-tab]")],i=a.indexOf(b),n=e.key==="Home"?0:e.key==="End"?3:(i+(e.key==="ArrowRight"?1:3))%4;tab(a[n].dataset.tab);a[n].focus()}}});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>tab(b.dataset.go));
+state.draft.infected ||= []; state.draft.extracted ||= [];
+function renderDraft(){for(const f of ["date","time","location","zone","notes","minutes","head"])$(f).value=state.draft[f];$("roundNumber").textContent=`Round ${state.history.length+1}`;renderChoices()}
+for(const f of ["date","time","location","zone","notes"])$(f).oninput=()=>{state.draft[f]=$(f).value;save()};
+function renderChoices(){
+ for(const side of ["runners","hunters"]){
+  const box=$(side+"List");box.replaceChildren();
+  if(!state.players.length){empty(box,"Add players in the roster first.");continue}
+  for(const p of state.players){
+   const b=button(p.name,()=>{
+    const d=state.draft,other=side==="runners"?"hunters":"runners";
+    if(d[side].includes(p.id))d[side]=d[side].filter(x=>x!==p.id);
+    else{
+     if(side==="hunters"&&d.hunters.length&&!d.hunters.includes(p.id)){notice("Deselect the current Alpha first.");return}
+     d[side].push(p.id);d[other]=d[other].filter(x=>x!==p.id);
+    }
+    cleanStatus();save();renderChoices();
+   },"chip");
+   b.setAttribute("aria-pressed",String(state.draft[side].includes(p.id)));box.append(b);
+  }
+ }
+ renderStatus();
+}
+function cleanStatus(){const d=state.draft;for(const f of ["infected","extracted"])d[f]=d[f].filter(x=>d.runners.includes(x));d.extracted=d.extracted.filter(x=>!d.infected.includes(x))}
+function renderStatus(){
+ const box=$("runnerStatus"),d=state.draft;box.replaceChildren();
+ if(!d.runners.length){empty(box,"Select runners above to track their status.");return}
+ for(const id of d.runners){
+  const row=node("div",undefined,"item"),infected=d.infected.includes(id),extracted=d.extracted.includes(id),actions=node("div",undefined,"actions");
+  row.append(node("strong",nameOf(id)));
+  const inf=button(infected?"Undo infection":"Infect",()=>{if(extracted){notice("Undo the check-in before marking this runner infected.");return}d.infected=infected?d.infected.filter(x=>x!==id):[...d.infected,id];cleanStatus();save();renderStatus()});
+  actions.append(inf);
+  if(!infected)actions.append(button(extracted?"Undo check-in":"Check in",()=>{advance();if(!extracted&&!["extraction","done"].includes(state.timer.phase)){notice("Check-ins open during Extraction.");return}d.extracted=extracted?d.extracted.filter(x=>x!==id):[...d.extracted,id];save();renderStatus()}));
+  const info=node("span",infected?"Infected":extracted?"Extracted":"Runner","badge");actions.append(info);row.append(actions);box.append(row);
+ }
+}
+function renderRoster(){const box=$("roster");box.replaceChildren();$("playerCount").textContent=`${state.players.length} player${state.players.length===1?"":"s"}`;if(!state.players.length)empty(box,"Your roster is empty.");for(const p of state.players){const row=node("div",undefined,"item");row.append(node("strong",p.name),button("Remove",()=>{if(!confirm(`Remove ${p.name} from the roster? Past results will remain.`))return;state.players=state.players.filter(x=>x.id!==p.id);for(const side of ["runners","hunters"])state.draft[side]=state.draft[side].filter(x=>x!==p.id);cleanStatus();save();renderRoster();renderChoices();renderRecords()},"btn danger"));box.append(row)}}
+$("addForm").onsubmit=e=>{e.preventDefault();const name=$("playerName").value.trim();if(!name)return;if(state.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){notice("That name is already on the roster.");return}state.players.push({id:id(),name});$("playerName").value="";save();renderRoster();renderChoices();notice("Player added.")};
+function duration(){return state.draft.minutes*60}
+function total(){return state.timer.phase==="head"?state.draft.head:state.timer.phase==="extraction"?1200:duration()}
+function remaining(){return state.timer.running?Math.max(0,(state.timer.deadline-Date.now())/1000):state.timer.left}
+function advance(){
+ const t=state.timer;if(!t.running||Date.now()<t.deadline)return;
+ while(t.running&&Date.now()>=t.deadline){
+  if(t.phase==="head"){t.phase="hunt";t.deadline+=duration()*1000}
+  else if(t.phase==="hunt"){t.phase="extraction";t.deadline+=1200000}
+  else{t.phase="done";t.running=false;t.left=0;t.deadline=0;notice("Time is up. Save the round result when ready.")}
+ }
+ save();
+}
+function drawTimer(){
+ advance();const t=state.timer,phase=t.phase==="ready"?(state.draft.head>0?"head":"hunt"):t.phase;
+ const left=t.phase==="ready"?(state.draft.head||duration()):remaining();
+ const sec=Math.ceil(left),m=Math.floor(sec/60),s=sec%60;
+ $("clock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ $("status").textContent=t.phase==="done"?"Finished":t.phase==="ready"?"Ready":t.running?"Running":"Paused";
+ $("phaseText").textContent=t.phase==="done"?"Round complete":({head:"Phase 1 · Head Start",hunt:"Phase 2 · Hunt",extraction:"Phase 3 · Extraction"})[phase];
+ const pct=t.phase==="done"?0:t.phase==="ready"?100:Math.min(100,100*left/Math.max(1,total()));
+ $("fill").style.width=pct+"%";$("track").setAttribute("aria-valuenow",String(Math.round(pct)));
+ $("start").textContent=t.running?"Pause":t.phase==="ready"?"Start":t.phase==="done"?"Restart":"Resume";
+ $("end").disabled=t.phase==="ready"||t.phase==="done";
+ for(const f of ["minutes","head"])$(f).disabled=t.phase!=="ready"&&t.phase!=="done";
+ $("zoneReveal").hidden=!(t.phase==="extraction"||t.phase==="done");
+ $("zoneReveal").textContent="Extraction zone: "+(state.draft.zone||"Announce the agreed safe checkpoint.");
+}
+$("start").onclick=()=>{advance();const t=state.timer;if(t.running){t.left=remaining();t.running=false;t.deadline=0}else{if(t.phase==="ready"||t.phase==="done"){t.phase=state.draft.head>0?"head":"hunt";t.left=total()}t.deadline=Date.now()+t.left*1000;t.running=true}save();drawTimer()};
+$("reset").onclick=()=>{state.timer=freshTimer();save();drawTimer();notice("Timer reset.")};
+$("end").onclick=()=>{state.timer={phase:"done",running:false,left:0,deadline:0};save();drawTimer();notice("Round ended. Choose the result below.")};
+for(const [f,min,max] of [["minutes",35,45],["head",0,600]])$(f).onchange=()=>{const n=Number($(f).value);state.draft[f]=Math.max(min,Math.min(max,Number.isFinite(n)?Math.round(n):min));$(f).value=state.draft[f];save();drawTimer()};
+$("log").onclick=()=>{
+ const side=$("winner").value,d=state.draft;
+ if(!side){notice("Choose the winning side or draw.");return}
+ if(!d.date||!d.time){notice("Enter the round date and time first.");return}
+ if(d.hunters.length!==1||!d.runners.length){notice("Choose one Alpha and at least one runner.");return}
+ cleanStatus();
+ if(side==="runners"&&!d.extracted.length){notice("Check in at least one runner before saving a runner win.");return}
+ if(side==="hunters"&&d.infected.length!==d.runners.length){notice("All runners must be infected for an Alpha win.");return}
+ const people=ids=>ids.map(id=>({id,name:nameOf(id)}));
+ const snapshot={...d,runners:people(d.runners),hunters:people(d.hunters),infected:people(d.infected),extracted:people(d.extracted)};
+ state.history.push({...snapshot,id:id(),winner:side});state.timer=freshTimer();
+ state.draft={...d,...localParts(),location:"",zone:"",notes:"",runners:[],hunters:[],infected:[],extracted:[]};
+ $("winner").value="";save();renderDraft();drawTimer();renderRecords();notice("Result saved. A new round is ready.");
+};
+function renderRecords(){const board=$("leaderboard"),hist=$("history");board.replaceChildren();hist.replaceChildren();const wins=new Map();for(const r of state.history){if(r.winner!=="draw")for(const p of (r.winner==="runners"?(r.extracted||r.runners):[...r.hunters,...(r.infected||[])]))wins.set(p.id,(wins.get(p.id)||0)+1)}const ranking=state.players.map(p=>({...p,wins:wins.get(p.id)||0})).sort((a,b)=>b.wins-a.wins||a.name.localeCompare(b.name));if(!ranking.length)empty(board,"Add players to start the leaderboard.");ranking.forEach((p,i)=>{const row=node("div",undefined,"item");row.append(node("strong",`${i+1}. ${p.name}`),node("span",`${p.wins} win${p.wins===1?"":"s"}`,"badge"));board.append(row)});if(!state.history.length)empty(hist,"No rounds recorded yet.");[...state.history].reverse().forEach(r=>{const row=node("div",undefined,"item"),info=node("div");info.append(node("strong",`${r.date} · ${r.time}`),node("p",r.winner==="draw"?"Draw":`${r.winner==="runners"?"Runners":"Alpha + Infected"} won`,"muted"));for(const side of ["runners","hunters"])info.append(node("p",`${side==="runners"?"Runners":"Hunters"}: ${r[side].map(p=>p.name).join(", ")||"—"}`,"muted"));if(r.infected?.length)info.append(node("p","Infected: "+r.infected.map(p=>p.name).join(", "),"muted"));if(r.extracted?.length)info.append(node("p","Extracted: "+r.extracted.map(p=>p.name).join(", "),"muted"));if(r.location)info.append(node("p",r.location,"muted"));if(r.notes)info.append(node("p",r.notes,"muted"));row.append(info,button("Delete",()=>{if(confirm("Delete this result and recalculate wins?")){state.history=state.history.filter(x=>x.id!==r.id);save();renderRecords();renderDraft();notice("Result deleted.")}},"btn danger"));hist.append(row)})}
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="night-run-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function renderRules(){const box=$("ruleList");box.replaceChildren();state.rules.forEach((r,i)=>{const row=node("div",undefined,"rule");row.append(node("span",String(i+1).padStart(2,"0"),"num"),node("p",r));box.append(row)})}
+function editRules(on){$("rulesForm").classList.toggle("hidden",!on);$("ruleList").classList.toggle("hidden",on);$("editRules").classList.toggle("hidden",on);if(on)$("ruleText").value=state.rules.join("\n")}
+$("editRules").onclick=()=>editRules(true);$("cancelRules").onclick=()=>editRules(false);$("defaultRules").onclick=()=>{$("ruleText").value=defaults.join("\n")};
+$("rulesForm").onsubmit=e=>{e.preventDefault();const lines=$("ruleText").value.split("\n").map(s=>s.trim()).filter(Boolean);if(!lines.length){notice("Add at least one rule.");return}state.rules=lines;save();renderRules();editRules(false);notice("Rules saved.")};
+variations.forEach(v=>{const row=node("div",undefined,"item"),info=node("div",v);row.append(info,button("Add",()=>{const d=state.draft;if(!d.notes.includes(v)){d.notes=(d.notes?d.notes+"\n":"")+v;save();$("notes").value=d.notes}tab("round");notice("Variation is in the round notes.")}));$("twists").append(row)});
+theme();renderDraft();renderRoster();renderRecords();renderRules();tab("round");drawTimer();setInterval(drawTimer,250);document.addEventListener("visibilitychange",drawTimer);if(!storageOK)notice("Browser storage is unavailable. Export data before closing.");
+</script>
+</body>
+</html>

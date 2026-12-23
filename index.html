@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17231d">
+<link rel="icon" href="favicon2.ico" type="image/x-icon">
 <title>ManHunt — Infection Edition</title>
 <style>
 :root{color-scheme:light;--bg:#f2f3eb;--panel:#fffef8;--ink:#19251e;--muted:#58655b;--line:#d2d8cb;--accent:#c6f35c;--deep:#17231d;--soft:#e5ebd9;--danger:#a32d29;--shadow:0 3px 0 #19251e12}
@@ -43,12 +44,12 @@
    </div>
   </div>
   <div class="stack">
-   <div class="card"><div class="cardhead"><h2>Round details</h2><span class="badge" id="roundNumber">Round 1</span></div>
+   <div class="card"><div class="cardhead"><h2>Round details</h2><div class="actions"><button class="btn" id="copySummary" type="button">Copy summary</button><span class="badge" id="roundNumber">Round 1</span></div></div>
     <div class="pair"><div class="field"><label for="date">Date</label><input id="date" type="date"></div><div class="field"><label for="time">Time</label><input id="time" type="time"></div></div>
     <div class="field"><label for="location">Meeting area (optional)</label><input id="location" maxlength="100" placeholder="e.g. Park entrance"></div>
     <div class="field"><label for="zone">Extraction zone (organizer only)</label><input id="zone" maxlength="100" placeholder="Agreed safe checkpoint"></div><p id="zoneReveal" class="muted" hidden></p><div class="field"><label for="notes">Notes</label><textarea id="notes" maxlength="2000" placeholder="Boundaries, meeting point, special rules…"></textarea></div>
    </div>
-   <div class="card"><div class="cardhead"><h2>Choose players</h2><button class="btn" data-go="players">Edit roster</button></div>
+   <div class="card"><div class="cardhead"><h2>Choose players</h2><div class="actions"><button class="btn" id="randomAlpha" type="button">Random Alpha</button><button class="btn" data-go="players">Edit roster</button></div></div>
     <p class="label">Runners</p><div class="chiplist subhead" id="runnersList" style="margin-top:7px"></div>
     <p class="label subhead">Alpha Manhunter (choose one)</p><div class="chiplist" id="huntersList" style="margin-top:7px"></div><div class="resultbox"><h3>Infection &amp; extraction</h3><p class="muted">Mark runners as infected or extracted manually.</p><div id="runnerStatus" class="list subhead"></div></div>
    </div>
@@ -58,7 +59,7 @@
 <section class="section" id="players" role="tabpanel" aria-labelledby="tab-players" hidden>
  <div class="heading"><div><p class="kicker">Team roster</p><h1>Players</h1></div></div>
  <div class="grid"><div class="card"><h2>Add a player</h2><form id="addForm" class="subhead"><div class="field"><label for="playerName">Player name or nickname</label><input id="playerName" maxlength="40" required autocomplete="off" placeholder="Enter a name"></div><button class="btn primary">Add player</button></form></div>
- <div class="card"><div class="cardhead"><h2>Roster</h2><span class="badge" id="playerCount">0 players</span></div><div class="list" id="roster"></div></div></div>
+ <div class="card"><div class="cardhead"><h2>Roster</h2><span class="badge" id="playerCount">0 players</span></div><div class="field"><label for="rosterSearch">Search roster</label><input id="rosterSearch" type="search" placeholder="Find a player" autocomplete="off"></div><div class="list" id="roster"></div></div></div>
 </section>
 <section class="section" id="records" role="tabpanel" aria-labelledby="tab-records" hidden>
  <div class="heading"><div><p class="kicker">Scoreboard</p><h1>Records</h1></div><button class="btn" id="export">Export data</button></div>
@@ -118,7 +119,7 @@ function renderChoices(){
  for(const side of ["runners","hunters"]){
   const box=$(side+"List");box.replaceChildren();
   if(!state.players.length){empty(box,"Add players in the roster first.");continue}
-  for(const p of state.players){
+  for(const p of [...state.players].sort((a,b)=>a.name.localeCompare(b.name,{sensitivity:"base"}))){
    const b=button(p.name,()=>{
     const d=state.draft,other=side==="runners"?"hunters":"runners";
     if(d[side].includes(p.id))d[side]=d[side].filter(x=>x!==p.id);
@@ -146,8 +147,11 @@ function renderStatus(){
   const info=node("span",infected?"Infected":extracted?"Extracted":"Runner","badge");actions.append(info);row.append(actions);box.append(row);
  }
 }
-function renderRoster(){const box=$("roster");box.replaceChildren();$("playerCount").textContent=`${state.players.length} player${state.players.length===1?"":"s"}`;if(!state.players.length)empty(box,"Your roster is empty.");for(const p of state.players){const row=node("div",undefined,"item");row.append(node("strong",p.name),button("Remove",()=>{if(!confirm(`Remove ${p.name} from the roster? Past results will remain.`))return;state.players=state.players.filter(x=>x.id!==p.id);for(const side of ["runners","hunters"])state.draft[side]=state.draft[side].filter(x=>x!==p.id);cleanStatus();save();renderRoster();renderChoices();renderRecords()},"btn danger"));box.append(row)}}
-$("addForm").onsubmit=e=>{e.preventDefault();const name=$("playerName").value.trim();if(!name)return;if(state.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){notice("That name is already on the roster.");return}state.players.push({id:id(),name});$("playerName").value="";save();renderRoster();renderChoices();notice("Player added.")};
+function renderRoster(){const box=$("roster");box.replaceChildren();$("playerCount").textContent=`${state.players.length} player${state.players.length===1?"":"s"}`;if(!state.players.length)empty(box,"Your roster is empty.");const query=$("rosterSearch").value.trim().toLowerCase();const players=[...state.players].filter(p=>p.name.toLowerCase().includes(query)).sort((a,b)=>a.name.localeCompare(b.name,{sensitivity:"base"}));if(state.players.length&&!players.length)empty(box,"No players match your search.");for(const p of players){const row=node("div",undefined,"item");row.append(node("strong",p.name),button("Remove",()=>{if(!confirm(`Remove ${p.name} from the roster? Past results will remain.`))return;state.players=state.players.filter(x=>x.id!==p.id);for(const side of ["runners","hunters"])state.draft[side]=state.draft[side].filter(x=>x!==p.id);cleanStatus();save();renderRoster();renderChoices();renderRecords()},"btn danger"));box.append(row)}}
+$("addForm").onsubmit=e=>{e.preventDefault();const name=$("playerName").value.trim();if(!name)return;if(state.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){notice("That name is already on the roster.");return}state.players.push({id:id(),name});state.players.sort((a,b)=>a.name.localeCompare(b.name,{sensitivity:"base"}));$("playerName").value="";save();renderRoster();renderChoices();notice("Player added.")};
+$("rosterSearch").oninput=renderRoster;
+$("randomAlpha").onclick=()=>{if(!state.players.length){notice("Add players before choosing a Random Alpha.");return}const pool=[...state.players],random=new Uint32Array(1);crypto.getRandomValues(random);const alpha=pool[random[0]%pool.length];state.draft.hunters=[alpha.id];state.draft.runners=state.draft.runners.filter(playerId=>playerId!==alpha.id);cleanStatus();save();renderChoices();notice(`${alpha.name} was chosen as Alpha.`)};
+$("copySummary").onclick=async()=>{const d=state.draft,runnerNames=d.runners.map(nameOf),alphaNames=d.hunters.map(nameOf),text=[`ManHunt — Round ${state.history.length+1}`,d.date&&d.time?`${d.date} at ${d.time}`:"Date and time not set",d.location?`Meeting area: ${d.location}`:"",d.zone?`Extraction zone: ${d.zone}`:"",`Alpha: ${alphaNames.join(", ")||"Not chosen"}`,`Runners: ${runnerNames.join(", ")||"None chosen"}`,d.notes?`Notes: ${d.notes}`:""].filter(Boolean).join("\n");try{await navigator.clipboard.writeText(text);notice("Round summary copied.")}catch(e){const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();document.execCommand("copy");area.remove();notice("Round summary copied.")}};
 function duration(){return state.draft.minutes*60}
 function total(){return state.timer.phase==="head"?state.draft.head:state.timer.phase==="extraction"?1200:duration()}
 function remaining(){return state.timer.running?Math.max(0,(state.timer.deadline-Date.now())/1000):state.timer.left}

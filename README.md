@@ -3,6 +3,10 @@
 > [!NOTE]
 > Hi! This is a game helper for ManHunt. It helps keep track of players, the timer, rules, rounds, and wins. It works in a web browser.
 
+> [!IMPORTANT]
+> This project does not have a license yet. That should be added before copying or sharing the project somewhere else.
+
+
 ## What it can do
 
 - Timer for head start, hunt, and extraction
@@ -50,10 +54,7 @@ starts. Extraction is 20 minutes.
 ## Stay safe
 
 > [!WARNING]
-
-> Play in a safe place and agree on the boundaries before the game. Keep away from roads, private property, and construction areas. Do not touch strangers, their stuff, or go somewhere you are not allowed.
-
-> This app is only for helping run the game. It does not track players or give directions. If anyone wants to stop or leave, that is okay.
+> Play in a safe place and agree on the boundaries before the game. Keep away from roads, private property, and construction areas. Do not touch strangers, their stuff, or go somewhere you are not allowed. This app is only for helping run the game. It does not track players or give directions. If anyone wants to stop or leave, that is okay.
 
 ## Saving your stuff
 
@@ -71,10 +72,3 @@ clear the browser's data for this site, saved games might get deleted.
 
 - `index.html` — the whole app
 - `README.md` — these instructions
-
-## License
-
-
-> [!IMPORTANT]
-
-> This project does not have a license yet. That should be added before copying or sharing the project somewhere else.
